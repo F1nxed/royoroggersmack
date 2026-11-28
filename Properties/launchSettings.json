@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "royoroggersmack (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "royoroggersmack (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
