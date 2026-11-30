@@ -24,33 +24,39 @@
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
-        <!-- Left: fuel buttons -->
+        <!-- fuel buttons -->
         <StackPanel Orientation="Horizontal" Spacing="10">
             <Button Width="100" Height="100" Content="E95"/>
             <Button Width="100" Height="100" Content="E98"/>
             <Button Width="100" Height="100" Content="Diesel"/>
         </StackPanel>
 
-        <!-- Left: store items from the database -->
+        <!-- ListView -->
         <ListView Grid.Row="1" BorderBrush="Gray" BorderThickness="2" CornerRadius="5"/>
 
-        <!-- Left: edit / add / delete -->
+        <!-- ListView Buttons -->
         <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="10">
             <Button Width="100" Content="Ändra"/>
             <Button Width="100" Content="Ny"/>
             <Button Width="100" Content="Ta bort"/>
         </StackPanel>
 
-        <!-- Right: quantity -->
+        <!-- Options -->
         <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Bottom">
             <NumberBox Header="Antal / Liter" Width="150" Value="1"/>
             <Button Content="Lägg till" VerticalAlignment="Bottom"/>
         </StackPanel>
 
-        <!-- Right: selected things -->
+        <!-- Shoping Cart -->
         <ListView Grid.Row="1" Grid.Column="1" BorderBrush="Gray" BorderThickness="2" CornerRadius="5"/>
 
-        <!-- Right: pay -->
-        <Button Grid.Row="2" Grid.Column="1" Content="Betala" HorizontalAlignment="Stretch"/>
+        <!-- Pay -->
+        <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Spacing="40" VerticalAlignment="Stretch">
+            <Button Content="Betala" VerticalAlignment="Center"/>
+            <NumberBox Header="Totalt pris" Width="150" VerticalAlignment="Center"/>
+        </StackPanel>
+        
+        
+        
     </Grid>
 </Window>
