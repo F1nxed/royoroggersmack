@@ -31,3 +31,5 @@ För att hålla koll på bränsle och dess typer
 * ProductId ForeignKey
 * Qty Float
 * UnityPrice Float
+
+![WireFrame plan](images/plan.png)
