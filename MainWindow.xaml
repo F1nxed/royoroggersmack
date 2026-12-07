@@ -26,34 +26,57 @@
 
         <!-- fuel buttons -->
         <StackPanel Orientation="Horizontal" Spacing="10">
-            <Button Width="100" Height="100" Content="E95"/>
-            <Button Width="100" Height="100" Content="E98"/>
-            <Button Width="100" Height="100" Content="Diesel"/>
+            <Button Width="100" Height="100" Content="E95" Click="fuel_Click"/>
+            <Button Width="100" Height="100" Content="E98" Click="fuel_Click"/>
+            <Button Width="100" Height="100" Content="Diesel" Click="fuel_Click"/>
         </StackPanel>
 
-        <!-- ListView -->
-        <ListView Grid.Row="1" BorderBrush="Gray" BorderThickness="2" CornerRadius="5"/>
+        <!-- ListView Products-->
+        <ListView x:Name="productsListView" Grid.Row="1" BorderBrush="Gray" BorderThickness="2" CornerRadius="5">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <TextBlock Text="{Binding Name}"/>
+                        <TextBlock Text="{Binding Price}"/>
+                        <TextBlock Text="€"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
 
         <!-- ListView Buttons -->
         <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="10">
-            <Button Width="100" Content="Ändra"/>
-            <Button Width="100" Content="Ny"/>
-            <Button Width="100" Content="Ta bort"/>
+            <Button Width="100" Content="Ändra" Click="edit_Click"/>
+            <Button Width="100" Content="Ny" Click="new_Click"/>
+            <Button Width="100" Content="Ta bort" Click="delete_Click"/>
         </StackPanel>
 
         <!-- Options -->
         <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Bottom">
-            <NumberBox Header="Antal / Liter" Width="150" Value="1"/>
-            <Button Content="Lägg till" VerticalAlignment="Bottom"/>
+            <TextBlock x:Name="itemTextBlock" Width="100" VerticalAlignment="Bottom" HorizontalAlignment="Center" FontSize="20"/>
+            <NumberBox x:Name="qtyBox" Header="Antal / Liter" Width="150" Value="1"/>
+            <Button Content="Lägg till" VerticalAlignment="Bottom" Click="add_Click"/>
         </StackPanel>
 
         <!-- Shoping Cart -->
-        <ListView Grid.Row="1" Grid.Column="1" BorderBrush="Gray" BorderThickness="2" CornerRadius="5"/>
+        <ListView x:Name="shopingCart" Grid.Row="1" Grid.Column="1" BorderBrush="Gray" BorderThickness="2" CornerRadius="5">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <TextBlock Text="{Binding Name}"/>
+                        <TextBlock Text="{Binding Qty}"/>
+                        <TextBlock Text="{Binding UnitPrice}"/>
+                        <TextBlock Text="{Binding Price}"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
 
         <!-- Pay -->
-        <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Spacing="40" VerticalAlignment="Stretch">
+        <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Spacing="40" HorizontalAlignment="Right">
             <Button Content="Betala" VerticalAlignment="Center"/>
-            <NumberBox Header="Totalt pris" Width="150" VerticalAlignment="Center"/>
+            <TextBlock Text="Totalt Pris:" VerticalAlignment="Center"/>
+            <NumberBox x:Name="totalBox" Width="150" VerticalAlignment="Center"/>
         </StackPanel>
         
         

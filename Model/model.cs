@@ -2,6 +2,8 @@
 
 namespace royoroggersmack.Models
 {
+
+    //DB Tables
     public class Fuels
     {
         public int Id { get; set; }
@@ -32,4 +34,18 @@ namespace royoroggersmack.Models
         public float Qty { get; set; }
         public float UnitPrice { get; set; }
     }
+
+
+    //Schemas
+
+    public class CartItems
+    {
+        public int? FuelId { get; set; }
+        public int? ProductId { get; set; }
+        public string Name { get; set; } = "";
+        public float Qty { get; set; }
+        public float UnitPrice { get; set; }
+        public float Price { get; set; }
+    }
+
 }
