@@ -32,7 +32,7 @@
         </StackPanel>
 
         <!-- ListView Products-->
-        <ListView x:Name="productsListView" Grid.Row="1" BorderBrush="Gray" BorderThickness="2" CornerRadius="5">
+        <ListView x:Name="productsListView" Grid.Row="1" BorderBrush="Gray" BorderThickness="2" CornerRadius="5" SelectionChanged="select_item" IsItemClickEnabled="True" ItemClick="productsListView_ItemClick">
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <StackPanel Orientation="Horizontal" Spacing="10">
@@ -59,7 +59,7 @@
         </StackPanel>
 
         <!-- Shoping Cart -->
-        <ListView x:Name="shopingCart" Grid.Row="1" Grid.Column="1" BorderBrush="Gray" BorderThickness="2" CornerRadius="5">
+        <ListView x:Name="shopingCart" Grid.Row="1" Grid.Column="1" BorderBrush="Gray" BorderThickness="2" CornerRadius="5" SelectionChanged="shopingCart_SelectionChanged" IsItemClickEnabled="True" ItemClick="shopingCart_ItemClick">
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <StackPanel Orientation="Horizontal" Spacing="10">
@@ -67,6 +67,7 @@
                         <TextBlock Text="{Binding Qty}"/>
                         <TextBlock Text="{Binding UnitPrice}"/>
                         <TextBlock Text="{Binding Price}"/>
+                        <Button x:Name="shopingcartDelete" Content="Ta bort" Click="shopingcartDelete_Click"/>
                     </StackPanel>
                 </DataTemplate>
             </ListView.ItemTemplate>

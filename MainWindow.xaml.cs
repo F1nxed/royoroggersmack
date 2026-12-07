@@ -16,6 +16,8 @@ namespace royoroggersmack
         ObservableCollection<CartItems> cart = new();
         ObservableCollection<Products> products = new();
         Fuels? selectedFuel;
+        Products? selectedProduct;
+        CartItems? selectedCart;
 
 
         public MainWindow()
@@ -52,14 +54,33 @@ namespace royoroggersmack
         {
            float qty = float.Parse(qtyBox.Text);
 
-           cart.Add(new CartItems
+           
+           if (selectedFuel != null)
             {
-                FuelId = selectedFuel.Id,
-                Name = selectedFuel.Name,
-                Qty = qty,
-                UnitPrice = selectedFuel.Price,
-                Price = MathF.Round(qty * selectedFuel.Price, 2)
-            });
+                cart.Add(new CartItems
+                {
+                    FuelId = selectedFuel.Id,
+                    Name = selectedFuel.Name,
+                    Qty = qty,
+                    UnitPrice = selectedFuel.Price,
+                    Price = MathF.Round(qty * selectedFuel.Price, 2)
+                });
+            }
+           else if (selectedProduct != null)
+            {
+                cart.Add(new CartItems
+                {
+                    ProductId = selectedProduct.Id,
+                    Name = selectedProduct.Name,
+                    Qty = qty,
+                    UnitPrice = selectedProduct.Price,
+                    Price = MathF.Round(qty * selectedProduct.Price, 2)
+                });
+            }
+
+
+            selectedFuel = null;
+            selectedProduct = null;
 
             totalBox.Value = Math.Round((double)cart.Sum(c => c.Price), 2);
         }
@@ -108,6 +129,49 @@ namespace royoroggersmack
 
         private void delete_Click(object sender, RoutedEventArgs e)
         {
+        }
+
+        private void select_item(object sender, SelectionChangedEventArgs e)
+        {
+            if(productsListView.SelectedItem is Products product)
+            {
+                itemTextBlock.Text = product.Name;
+                selectedProduct = product;
+            }
+        }
+
+        private void productsListView_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            if (e.ClickedItem is Products product)
+            {
+                itemTextBlock.Text = product.Name;
+                selectedProduct = product;
+            }
+
+        }
+
+        private void shopingcartDelete_Click(object sender, RoutedEventArgs e)
+        {
+            if (selectedCart != null)
+            {
+                cart.Remove(selectedCart);
+            }
+        }
+
+        private void shopingCart_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if(shopingCart.SelectedItem is CartItems cartitem)
+            {
+                selectedCart = cartitem;
+            }
+        }
+
+        private void shopingCart_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            if (e.ClickedItem is CartItems cartitem)
+            {
+                selectedCart = cartitem;
+            }
         }
     }
 }
