@@ -9,6 +9,9 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Diagnostics;
 
+using HtmlAgilityPack;
+
+
 namespace royoroggersmack
 {
     public sealed partial class MainWindow : Window
@@ -17,7 +20,6 @@ namespace royoroggersmack
         ObservableCollection<Products> products = new();
         Fuels? selectedFuel;
         Products? selectedProduct;
-        CartItems? selectedCart;
 
 
         public MainWindow()
@@ -27,6 +29,7 @@ namespace royoroggersmack
             shopingCart.ItemsSource = cart;
             productsListView.ItemsSource = products;
             loadProducts();
+            GetFuelPrice();
 
         }
 
@@ -78,11 +81,12 @@ namespace royoroggersmack
                 });
             }
 
-
+            qtyBox.Value = 1;
             selectedFuel = null;
             selectedProduct = null;
+            itemTextBlock.Text = "";
 
-            totalBox.Value = Math.Round((double)cart.Sum(c => c.Price), 2);
+            countTotal();
         }
 
         private void edit_Click(object sender, RoutedEventArgs e)
@@ -152,26 +156,39 @@ namespace royoroggersmack
 
         private void shopingcartDelete_Click(object sender, RoutedEventArgs e)
         {
-            if (selectedCart != null)
+            CartItems item = (CartItems)((Button)sender).DataContext;
+
+            if (item != null)
             {
-                cart.Remove(selectedCart);
+                cart.Remove(item);
+                countTotal();
             }
         }
 
-        private void shopingCart_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            if(shopingCart.SelectedItem is CartItems cartitem)
-            {
-                selectedCart = cartitem;
-            }
+        private void countTotal()
+        {         
+            totalBox.Value = Math.Round((double)cart.Sum(c => c.Price), 2);
         }
 
-        private void shopingCart_ItemClick(object sender, ItemClickEventArgs e)
+        private async void GetFuelPrice()
         {
-            if (e.ClickedItem is CartItems cartitem)
+            HtmlDocument polttoainen = await new HtmlWeb().LoadFromWebAsync("https://polttoaine.net/Vaasa");
+
+            var stationer = polttoainen.DocumentNode.SelectNodes("//tr");
+            if (stationer == null) return;
+            
+            HtmlNode abc = stationer.First(r => r.InnerText.Contains("Keskihinnat:"));
+
+            var cells = abc.SelectNodes("td");
+            foreach (var item in cells)
             {
-                selectedCart = cartitem;
+                Debug.WriteLine(item.InnerText);
             }
+
+
+
+
         }
+
     }
 }

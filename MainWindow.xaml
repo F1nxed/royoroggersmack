@@ -59,7 +59,7 @@
         </StackPanel>
 
         <!-- Shoping Cart -->
-        <ListView x:Name="shopingCart" Grid.Row="1" Grid.Column="1" BorderBrush="Gray" BorderThickness="2" CornerRadius="5" SelectionChanged="shopingCart_SelectionChanged" IsItemClickEnabled="True" ItemClick="shopingCart_ItemClick">
+        <ListView x:Name="shopingCart" Grid.Row="1" Grid.Column="1" BorderBrush="Gray" BorderThickness="2" CornerRadius="5">
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <StackPanel Orientation="Horizontal" Spacing="10">
@@ -77,7 +77,7 @@
         <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Spacing="40" HorizontalAlignment="Right">
             <Button Content="Betala" VerticalAlignment="Center"/>
             <TextBlock Text="Totalt Pris:" VerticalAlignment="Center"/>
-            <NumberBox x:Name="totalBox" Width="150" VerticalAlignment="Center"/>
+            <NumberBox x:Name="totalBox" Width="150" VerticalAlignment="Center" IsEnabled="False"/>
         </StackPanel>
         
         
