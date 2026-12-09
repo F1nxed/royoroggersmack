@@ -1,15 +1,16 @@
 
+using HtmlAgilityPack;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.EntityFrameworkCore;
 using royoroggersmack.Data;
 using royoroggersmack.Models;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
 using System.Diagnostics;
-
-using HtmlAgilityPack;
+using System.Globalization;
+using System.Linq;
 
 
 namespace royoroggersmack
@@ -46,7 +47,7 @@ namespace royoroggersmack
 
         private void fuel_Click(object sender, RoutedEventArgs e)
         {
-            string fuel = (string)((Button)sender).Content;
+            string fuel = (string)((Button)sender).Tag;
             using var db = new AppDb();
             selectedFuel = db.Fuels.First(f => f.Name == fuel);
             itemTextBlock.Text = fuel;
@@ -89,8 +90,59 @@ namespace royoroggersmack
             countTotal();
         }
 
-        private void edit_Click(object sender, RoutedEventArgs e)
+        async private void edit_Click(object sender, RoutedEventArgs e)
         {
+            //Edit Item Cart item
+            if (selectedProduct == null) return;
+
+            string name = selectedProduct.Name;
+            float price = selectedProduct.Price;
+
+            TextBox nameBox = new TextBox { Header = "Name", Text=name};
+            NumberBox numberBox = new NumberBox { Header = "Price", Value=price};
+
+            ContentDialog dialog = new ContentDialog
+            {
+                Title = "Ändra Produkt",
+                Content = new StackPanel
+                {
+                    Children =
+                        {
+                            nameBox,
+                            numberBox
+                        }
+                },
+                PrimaryButtonText = "Spara",
+                CloseButtonText = "Avbryt",
+                XamlRoot = Content.XamlRoot
+            };
+
+            if (await dialog.ShowAsync() == ContentDialogResult.Primary)
+            {
+                if (nameBox.Text == "" || double.IsNaN(numberBox.Value)) return;
+                using var db = new AppDb();
+
+                var productToUpdate = db.Products.First(p => p.Id == selectedProduct.Id);
+                productToUpdate.Name = nameBox.Text;
+                productToUpdate.Price = (float)numberBox.Value;
+                db.SaveChanges();
+
+                selectedProduct = null;
+                itemTextBlock.Text = "";
+                loadProducts();
+            }
+         }
+
+        private void delete_Click(object sender, RoutedEventArgs e)
+        {
+            //Delete Cart item
+            if (selectedProduct == null) return;
+
+            using var db = new AppDb();
+            db.Remove(selectedProduct);
+            db.SaveChanges();
+            selectedProduct = null;
+            loadProducts();
 
         }
 
@@ -131,9 +183,7 @@ namespace royoroggersmack
             }
         }
 
-        private void delete_Click(object sender, RoutedEventArgs e)
-        {
-        }
+
 
         private void select_item(object sender, SelectionChangedEventArgs e)
         {
@@ -179,14 +229,33 @@ namespace royoroggersmack
             
             HtmlNode abc = stationer.First(r => r.InnerText.Contains("Keskihinnat:"));
 
+            string[] fuelNames = { "E95", "E98", "Diesel" };
+            Dictionary<string, float> fuelPrices = new Dictionary<string, float>();
+
+            int i = 0;
             var cells = abc.SelectNodes("td");
             foreach (var item in cells)
             {
-                Debug.WriteLine(item.InnerText);
+                if (float.TryParse(item.InnerText.Trim(), CultureInfo.InvariantCulture, out float price)) 
+                {
+                    fuelPrices[fuelNames[i]] = price;
+                    i++;
+                }
+
             }
 
+            using var db = new AppDb();
 
+            foreach (var fuel in fuelPrices)
+            {
+                db.Fuels.First(f => f.Name == fuel.Key).Price = fuel.Value;
+            }
+            
+            db.SaveChanges();
 
+            E95Button.Content = $"E95\n{fuelPrices["E95"]:F2}€";
+            E98Button.Content = $"E98\n{fuelPrices["E98"]:F2}€";
+            DieselButton.Content = $"Diesel\n{fuelPrices["Diesel"]:F2}€";
 
         }
 

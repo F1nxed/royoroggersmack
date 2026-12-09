@@ -26,9 +26,9 @@
 
         <!-- fuel buttons -->
         <StackPanel Orientation="Horizontal" Spacing="10">
-            <Button Width="100" Height="100" Content="E95" Click="fuel_Click"/>
-            <Button Width="100" Height="100" Content="E98" Click="fuel_Click"/>
-            <Button Width="100" Height="100" Content="Diesel" Click="fuel_Click"/>
+            <Button x:Name="E95Button" Tag="E95" Width="100" Height="100" Content="E95" Click="fuel_Click"/>
+            <Button x:Name="E98Button" Tag="E98" Width="100" Height="100" Content="E98" Click="fuel_Click"/>
+            <Button x:Name="DieselButton" Tag="Diesel" Width="100" Height="100" Content="Diesel" Click="fuel_Click"/>
         </StackPanel>
 
         <!-- ListView Products-->
@@ -63,10 +63,10 @@
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <StackPanel Orientation="Horizontal" Spacing="10">
-                        <TextBlock Text="{Binding Name}"/>
-                        <TextBlock Text="{Binding Qty}"/>
-                        <TextBlock Text="{Binding UnitPrice}"/>
-                        <TextBlock Text="{Binding Price}"/>
+                        <TextBlock Text="{Binding Name}" Width="150"/>
+                        <TextBlock Text="{Binding Qty}" Width="50"/>
+                        <TextBlock Text="{Binding UnitPrice}" Width="50"/>
+                        <TextBlock Text="{Binding Price}" Width="100" HorizontalAlignment="Right"/>
                         <Button x:Name="shopingcartDelete" Content="Ta bort" Click="shopingcartDelete_Click"/>
                     </StackPanel>
                 </DataTemplate>
