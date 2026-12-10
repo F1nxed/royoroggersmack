@@ -11,6 +11,7 @@ using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Globalization;
 using System.Linq;
+using System.Xml.Linq;
 
 
 namespace royoroggersmack
@@ -259,5 +260,122 @@ namespace royoroggersmack
 
         }
 
+        private void PayUpButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (totalBox.Value == 0) return;
+            if (cart.Count == 0) return;
+
+            float totalSale = (float)totalBox.Value;
+
+            using var db = new AppDb();
+            Sales newSale = new Sales
+            {
+                Date = DateTime.Now,
+                Total = totalSale
+            };
+
+            int saleid = newSale.Id;
+            db.Sales.Add(newSale);
+            db.SaveChanges();
+
+
+            foreach (CartItems c in cart)
+            {
+                SaleItems newSaleItem = new SaleItems
+                {
+                    SalesId = newSale.Id,
+                    FuelId = c.FuelId,
+                    ProductId = c.ProductId,
+                    Qty = c.Qty,
+                    UnitPrice = c.UnitPrice
+                };
+                db.SaleItems.Add(newSaleItem);
+            }
+            db.SaveChanges();
+            cart.Clear();
+            totalBox.Value = 0;
+
+        }
+
+        async private void showMeTheMoneyButton_Click(object sender, RoutedEventArgs e)
+        {
+            using var db = new AppDb();
+
+            List<string> lines = new List<string>();
+            float total = 0;
+
+            var sales = db.Sales.Where(s => s.Date >= DateTime.Today).ToList();
+
+            foreach (var sale in sales)
+            {
+                lines.Add($"------------------------ \n Kvitto: {sale.Id} \n Datum: {sale.Date:HH:mm} \n Total: {sale.Total:F2} € \n ------------------------");
+
+                var items = db.SaleItems.Where(i => i.SalesId == sale.Id).ToList();
+                string itemText = "";
+
+                foreach (var item in items)
+                {
+                    string name = "N/A";
+                    string type = "";
+
+                    if (item.FuelId != null)
+                    {
+                        var fuel = db.Fuels.FirstOrDefault(f => f.Id == item.FuelId);
+                        name = fuel.Name;
+                        type = "L";
+                    }
+                    else if (item.ProductId != null)
+                    {
+                        var product = db.Products.FirstOrDefault(p => p.Id == item.ProductId);
+                        name = product.Name;
+                        type = "st";
+                    }
+                    itemText += $" * {name} {item.Qty}  x {item.UnitPrice:F2} €\n";
+
+
+                }
+                lines.Add(itemText);
+
+                total += sale.Total;
+            }
+
+            TextBlock header = new TextBlock
+            {
+                Text = $"Dagens Försäljning:",
+                FontSize = 20,
+                Margin = new Thickness(0, 0, 0, 10)
+            };
+
+            ListView list = new ListView
+            {
+                Height = 400,
+                ItemsSource = lines
+            };
+
+            TextBlock totalText = new TextBlock
+            {
+                Text = $"Totalt: {total:F2} €",
+                FontSize = 20
+            };
+
+            ContentDialog dialog = new ContentDialog
+            {
+                Content = new StackPanel
+                {
+                    Spacing = 10,
+                    Children =
+            {
+                header,
+                list,
+                totalText
+            }
+                },
+                CloseButtonText = "Stäng",
+                XamlRoot = Content.XamlRoot
+            };
+
+            await dialog.ShowAsync();
+
+        }
     }
 }

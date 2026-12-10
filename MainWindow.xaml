@@ -36,9 +36,9 @@
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <StackPanel Orientation="Horizontal" Spacing="10">
-                        <TextBlock Text="{Binding Name}"/>
-                        <TextBlock Text="{Binding Price}"/>
-                        <TextBlock Text="€"/>
+                        <TextBlock Text="{Binding Name}" Width="200"/>
+                        <TextBlock Text="{Binding Price}" Width="20"/>
+                        <TextBlock Text="€" HorizontalAlignment="Left"/>
                     </StackPanel>
                 </DataTemplate>
             </ListView.ItemTemplate>
@@ -74,13 +74,24 @@
         </ListView>
 
         <!-- Pay -->
-        <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Spacing="40" HorizontalAlignment="Right">
-            <Button Content="Betala" VerticalAlignment="Center"/>
-            <TextBlock Text="Totalt Pris:" VerticalAlignment="Center"/>
-            <NumberBox x:Name="totalBox" Width="150" VerticalAlignment="Center" IsEnabled="False"/>
-        </StackPanel>
-        
-        
-        
+        <Grid Grid.Row="2" Grid.Column="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="40">
+                <Button x:Name="showMeTheMoneyButton" Content="Dags Kassa" VerticalAlignment="Center" Click="showMeTheMoneyButton_Click"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="40">
+                <Button x:Name="PayUpButton" Content="Betala" VerticalAlignment="Center" Click="PayUpButton_Click"/>
+                <TextBlock Text="Totalt Pris:" VerticalAlignment="Center"/>
+                <NumberBox x:Name="totalBox" Width="150" VerticalAlignment="Center" IsEnabled="False"/>
+            </StackPanel>
+        </Grid>
+
+
+
     </Grid>
 </Window>
