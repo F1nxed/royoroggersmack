@@ -32,7 +32,7 @@
         </StackPanel>
 
         <!-- ListView Products-->
-        <ListView x:Name="productsListView" Grid.Row="1" BorderBrush="Gray" BorderThickness="2" CornerRadius="5" SelectionChanged="select_item" IsItemClickEnabled="True" ItemClick="productsListView_ItemClick">
+        <ListView x:Name="productsListView" Grid.Row="1" BorderBrush="Gray" BorderThickness="2" CornerRadius="5" SelectionChanged="productsListView_select" IsItemClickEnabled="True" ItemClick="productsListView_ItemClick">
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <StackPanel Orientation="Horizontal" Spacing="10">
